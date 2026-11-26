@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SupportPilot AI 2.0</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #202938;
+    }
+
+    header {
+      background: #172554;
+      color: white;
+      padding: 24px 6%;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+    }
+
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 30px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px;
+      font: inherit;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background: white;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #1d4ed8;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+    }
+
+    td select {
+      min-width: 130px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    #message {
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    .success {
+      color: #15803d;
+    }
+
+    .error {
+      color: #b91c1c;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>SupportPilot AI 2.0</h1>
+  <p>Customer Support Management Dashboard</p>
+</header>
+
+<main>
+
+  <div id="message" role="status" aria-live="polite"></div>
+
+  <section class="card">
+    <h2>Create Support Ticket</h2>
+
+    <form id="ticket-form">
+
+      <div>
+        <label for="customer_reference">Customer Reference</label>
+        <input id="customer_reference" required maxlength="50">
+      </div>
+
+      <div>
+        <label for="subject">Subject</label>
+        <input id="subject" required maxlength="200">
+      </div>
+
+      <div>
+        <label for="description">Description</label>
+        <textarea id="description" required></textarea>
+      </div>
+
+      <div>
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <button type="submit" id="submit-btn">
+        Create Ticket
+      </button>
+
+    </form>
+  </section>
+
+  <section class="card">
+
+    <div class="toolbar">
+      <h2>Customer Tickets</h2>
+      <button type="button" id="refresh-btn">
+        Refresh Tickets
+      </button>
+    </div>
+
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Subject</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Created At</th>
+          </tr>
+        </thead>
+
+        <tbody id="ticket-rows"></tbody>
+      </table>
+    </div>
+
+    <!-- AI Knowledge Assistant -->
+    <section class="card">
+
+      <h2>AI Knowledge Assistant</h2>
+
+      <p>
+        Ask questions about company policies.
+        AI responses must be reviewed before use.
+      </p>
+
+      <form id="rag-form">
+
+        <div>
+          <label for="rag-question">
+            Ask a question
+          </label>
+
+          <textarea
+            id="rag-question"
+            required
+            minlength="3"
+            maxlength="1000"
+            placeholder="Can I get a refund after five days?"
+          ></textarea>
+        </div>
+
+        <button type="submit" id="rag-submit">
+          Ask SupportPilot AI
+        </button>
+
+      </form>
+
+      <div id="rag-result" hidden>
+        <h3>AI Suggested Answer</h3>
+
+        <p id="rag-answer" style="white-space: pre-wrap;"></p>
+
+        <h3>Retrieved Sources</h3>
+
+        <ol id="rag-sources"></ol>
+      </div>
+
+    </section>
+
+  </section>
+
+</main>
+
+<script>
+  const form = document.getElementById("ticket-form");
+  const message = document.getElementById("message");
+  const rows = document.getElementById("ticket-rows");
+  const submitBtn = document.getElementById("submit-btn");
+
+  function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.className = isError ? "error" : "success";
+  }
+
+  async function apiRequest(path, options = {}) {
+    const response = await fetch(path, options);
+    const data = await response.json();
+
+    if (!response.ok) {
+      const detail = typeof data.detail === "string"
+        ? data.detail
+        : JSON.stringify(data.detail || data);
+
+      throw new Error(detail);
+    }
+
+    return data;
+  }
+
+  function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = String(value ?? "");
+    row.appendChild(cell);
+    return cell;
+  }
+
+  async function loadTickets() {
+    try {
+      const tickets = await apiRequest("/tickets");
+      rows.replaceChildren();
+
+      if (tickets.length === 0) {
+        const row = document.createElement("tr");
+        const cell = addCell(row, "No tickets found");
+        cell.colSpan = 6;
+        rows.appendChild(row);
+        return;
+      }
+
+      for (const ticket of tickets) {
+        const row = document.createElement("tr");
+
+        addCell(row, ticket.ticket_id);
+        addCell(row, ticket.customer_reference);
+        addCell(row, ticket.subject);
+        addCell(row, ticket.priority);
+
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select");
+
+        for (const status of ["open", "in_progress", "resolved"]) {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent = status.replace("_", " ");
+          select.appendChild(option);
+        }
+
+        select.value = ticket.status;
+
+        select.addEventListener("change", async () => {
+          const newStatus = select.value;
+
+          select.disabled = true;
+
+          try {
+            await apiRequest(
+              "/tickets/" + ticket.ticket_id + "/status",
+              {
+                method: "PATCH",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                  status: newStatus
+                })
+              }
+            );
+
+            showMessage("Ticket status updated successfully");
+            await loadTickets();
+
+          } catch (error) {
+            select.value = ticket.status;
+            showMessage(error.message, true);
+
+          } finally {
+            select.disabled = false;
+          }
+        });
+
+        statusCell.appendChild(select);
+        row.appendChild(statusCell);
+
+        addCell(
+          row,
+          new Date(ticket.created_at).toLocaleString()
+        );
+
+        rows.appendChild(row);
+      }
+
+    } catch (error) {
+      showMessage(error.message, true);
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const ticket = {
+      customer_reference:
+        document.getElementById("customer_reference").value.trim(),
+      subject:
+        document.getElementById("subject").value.trim(),
+      description:
+        document.getElementById("description").value.trim(),
+      priority:
+        document.getElementById("priority").value
+    };
+
+    if (!ticket.customer_reference ||
+        !ticket.subject ||
+        !ticket.description) {
+      showMessage("Please fill all required fields", true);
+      return;
+    }
+
+    submitBtn.disabled = true;
+
+    try {
+      await apiRequest("/tickets", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(ticket)
+      });
+
+      form.reset();
+      showMessage("Ticket created successfully!");
+      await loadTickets();
+
+    } catch (error) {
+      showMessage(error.message, true);
+
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.getElementById("refresh-btn")
+    .addEventListener("click", loadTickets);
+
+  loadTickets();
+
+
+  // -----------------------------------
+// SupportPilot RAG Assistant
+// -----------------------------------
+
+  const ragForm = document.getElementById("rag-form");
+
+  const ragQuestion = document.getElementById("rag-question");
+
+  const ragSubmit = document.getElementById("rag-submit");
+
+  const ragResult = document.getElementById("rag-result");
+
+  const ragAnswer = document.getElementById("rag-answer");
+
+  const ragSources = document.getElementById("rag-sources");
+
+
+  ragForm.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const question = ragQuestion.value.trim();
+
+    if (question.length < 3) {
+        showMessage("Please enter a valid question", true);
+        return;
+    }
+
+    ragSubmit.disabled = true;
+
+    ragResult.hidden = false;
+
+    ragAnswer.textContent = "Searching company documents...";
+
+    ragSources.replaceChildren();
+
+    try {
+
+        const response = await apiRequest("/rag/ask", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                question: question,
+                top_k: 2
+            })
+
+        });
+
+        // Display generated answer safely
+        ragAnswer.textContent = response.answer;
+
+        // Display retrieved document sources
+        const sources = response.sources || [];
+
+        if (sources.length === 0) {
+            const item = document.createElement("li");
+            item.textContent = "No supporting documents found.";
+            ragSources.appendChild(item);
+        }
+
+        sources.forEach((source, index) => {
+
+            const item = document.createElement("li");
+
+            const sourceTitle = document.createElement("strong");
+
+            sourceTitle.textContent =
+                "[S" + (index + 1) + "] " + source.filename;
+
+            const content = document.createElement("p");
+
+            content.textContent = source.content;
+
+            item.appendChild(sourceTitle);
+            item.appendChild(content);
+
+            ragSources.appendChild(item);
+
+        });
+
+    } catch (error) {
+
+        ragAnswer.textContent =
+            "Unable to generate an AI answer: " + error.message;
+
+    } finally {
+
+        ragSubmit.disabled = false;
+
+    }
+
+  });
+</script>
+
+</body>
+</html>

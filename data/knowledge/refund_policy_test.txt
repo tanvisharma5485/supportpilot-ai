@@ -1,0 +1,11 @@
+{`SupportPilot Sample Refund Policy
+
+Customers can request a refund within 7 days of purchasing a subscription.
+
+Refund requests must include a valid transaction reference.
+
+Refunds are not guaranteed after the 7-day period.
+
+If a customer is charged but their subscription remains inactive, the billing team must verify the transaction.
+
+Customers should not share passwords or payment card details with support agents.`}

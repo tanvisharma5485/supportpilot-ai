@@ -1,0 +1,25 @@
+subject,description,priority
+Application unavailable,Entire application is down for all customers,high
+Payment service failure,All customers are unable to complete payments,high
+Database connection failure,Production database is unreachable,high
+Security breach,Unauthorized access detected across customer accounts,high
+Website outage,Main website is unavailable to all users,high
+Checkout outage,Every checkout attempt is failing,high
+Critical API failure,All ticket creation API requests are failing,high
+Service-wide login failure,No customers can sign in to the application,high
+Refund delayed,My approved refund has not arrived,medium
+Ticket update failed,I cannot update the status of my support ticket,medium
+Incorrect invoice,My latest invoice contains an incorrect amount,medium
+Email notification missing,I am not receiving ticket confirmation emails,medium
+Attachment upload failure,I cannot attach documents to my support ticket,medium
+Order history error,My recent order is missing from account history,medium
+Profile update failure,My account profile changes are not saving,medium
+Slow dashboard,My dashboard takes too long to load,medium
+Change profile picture,How do I change my account profile picture,low
+Update display name,Where can I update my display name,low
+Dark mode request,Please add a dark mode option,low
+Change notification preferences,How can I turn off promotional emails,low
+Download user guide,Where can I download the application user guide,low
+Feature suggestion,Please add more dashboard themes,low
+View ticket history,How can I see my previous support tickets,low
+Change language,How do I change my preferred language,low

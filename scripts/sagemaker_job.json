@@ -1,0 +1,36 @@
+{
+  "TrainingJobName": "supportpilot-priority-test-01",
+  "RoleArn": "arn:aws:iam::583372807484:role/SupportPilotSageMakerExecutionRole",
+  "AlgorithmSpecification": {
+    "TrainingImage": "720646828776.dkr.ecr.ap-south-1.amazonaws.com/sagemaker-scikit-learn:1.9-0",
+    "TrainingInputMode": "File"
+  },
+  "HyperParameters": {
+    "sagemaker_program": "sagemaker_train.py",
+    "sagemaker_submit_directory": "s3://supportpilot-ml-583372807484/training/source.tar.gz"
+  },
+  "InputDataConfig": [
+    {
+      "ChannelName": "train",
+      "ContentType": "text/csv",
+      "DataSource": {
+        "S3DataSource": {
+          "S3DataType": "S3Prefix",
+          "S3Uri": "s3://supportpilot-ml-583372807484/training/ticket_priority.csv",
+          "S3DataDistributionType": "FullyReplicated"
+        }
+      }
+    }
+  ],
+  "OutputDataConfig": {
+    "S3OutputPath": "s3://supportpilot-ml-583372807484/output/"
+  },
+  "ResourceConfig": {
+    "InstanceType": "ml.m5.large",
+    "InstanceCount": 1,
+    "VolumeSizeInGB": 10
+  },
+  "StoppingCondition": {
+    "MaxRuntimeInSeconds": 900
+  }
+}
