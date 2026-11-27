@@ -36,7 +36,7 @@ jobs:
       - name: Verify GitHub token authentication
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
-          GH_TOKEN: ${'${{ github.token }}'}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh api "repos/$GITHUB_REPOSITORY" --jq '.full_name'
 
 
