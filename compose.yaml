@@ -21,7 +21,7 @@ services:
       retries: 10
 
   api:
-    build: .
+    image: ghcr.io/tanvisharma5485/supportpilot-ai:latest
 
     environment:
       DATABASE_URL: "postgresql+psycopg://supportpilot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/supportpilot"
