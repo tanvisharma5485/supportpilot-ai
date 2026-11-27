@@ -25,3 +25,6 @@ sagemaker-source.tar.gz
 
 # System files
 .DS_Store
+
+.env
+compose.override.yaml

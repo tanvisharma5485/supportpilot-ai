@@ -25,6 +25,7 @@ services:
 
     environment:
       DATABASE_URL: "postgresql+psycopg://supportpilot:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/supportpilot"
+      SUPPORTPILOT_REVIEWER_KEY: "${SUPPORTPILOT_REVIEWER_KEY:?Set SUPPORTPILOT_REVIEWER_KEY in .env}"
 
     depends_on:
       postgres:
