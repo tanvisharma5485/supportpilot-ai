@@ -23,13 +23,14 @@ jobs:
           python-version: "3.11"
 
       - name: Check Python syntax
-        run: python -m compileall -q app scripts
-
-      - name: Install test dependencies
-        run: python -m pip install pytest "pydantic>=2,<3"
-        
-      - name: Run unit tests
-        run: python -m pytest -q tests
+        run: python -m compileall -q app scripts tests
 
       - name: Build Docker image
         run: docker build -t supportpilot-ai:ci .
+
+      - name: Run all 9 tests inside Docker
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/tests:/code/tests:ro" \
+            supportpilot-ai:ci \
+            sh -c "python -m pip install -q pytest httpx && python -m pytest -q tests"
