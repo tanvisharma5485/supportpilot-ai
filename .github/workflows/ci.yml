@@ -29,8 +29,4 @@ jobs:
         run: docker build -t supportpilot-ai:ci .
 
       - name: Run all 9 tests inside Docker
-        run: |
-          docker run --rm \
-            -v "$GITHUB_WORKSPACE/tests:/code/tests:ro" \
-            supportpilot-ai:ci \
-            sh -c "python -m pip install -q pytest httpx && python -m pytest -q tests"
+        run: docker run --rm -v "$GITHUB_WORKSPACE/tests:/code/tests:ro" supportpilot-ai:ci sh -c "python -m pip install -q pytest httpx && python -m pytest -q tests"
