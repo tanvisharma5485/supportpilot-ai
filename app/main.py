@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 import logging
+import time
 
 from app.agents.approval_api import router as approval_router
-from fastapi import Depends, FastAPI, HTTPException, Query
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse
 
 from sqlalchemy import text
@@ -54,6 +55,37 @@ app = FastAPI(
 
 app.include_router(approval_router)
 BASE_DIR = Path(__file__).resolve().parent
+
+# --------------------------------------
+# API Request Monitoring
+# --------------------------------------
+
+request_logger = logging.getLogger("uvicorn.error")
+
+
+@app.middleware("http")
+async def monitor_requests(request: Request, call_next):
+
+    start_time = time.perf_counter()
+    status_code = 500
+
+    try:
+        response = await call_next(request)
+        status_code = response.status_code
+        return response
+
+    finally:
+        duration_ms = (
+            time.perf_counter() - start_time
+        ) * 1000
+
+        request_logger.info(
+            "API_REQUEST method=%s path=%s status=%s duration_ms=%.2f",
+            request.method,
+            request.url.path,
+            status_code,
+            duration_ms
+        )
 
 
 # --------------------------------------
