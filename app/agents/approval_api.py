@@ -99,6 +99,22 @@ def save_approval_audit(
             }
         )
 
+        # Verify the stored decision matches LangGraph
+        stored_decision = db.execute(
+            text("""
+                SELECT decision
+                FROM approval_audit
+                WHERE thread_id = CAST(:thread_id AS UUID)
+            """),
+            {"thread_id": str(thread_id)}
+        ).scalar_one()
+
+        if stored_decision != decision:
+            raise HTTPException(
+                status_code=409,
+                detail="Approval audit conflicts with workflow decision"
+            )
+
         db.commit()
 
     except Exception:
@@ -266,9 +282,33 @@ def decide_refund_review(
         )
 
         if not is_pending:
-            raise HTTPException(
-                status_code=409,
-                detail="Approval is not pending"
+
+            saved_decision = state.values.get(
+                "review_decision"
+            )
+
+            expected_decision = {
+                "approve": "approved",
+                "reject": "rejected"
+            }[request.decision]
+
+            # Reject attempts to change a completed decision
+            if saved_decision != expected_decision:
+                raise HTTPException(
+                    status_code=409,
+                    detail="Approval is not pending"
+                )
+
+            # Retry audit persistence without resuming LangGraph
+            save_approval_audit(
+                thread_id=thread_id,
+                decision=saved_decision
+            )
+
+            return RefundReviewDecisionResponse(
+                thread_id=str(thread_id),
+                status=saved_decision,
+                answer=state.values.get("answer", "")
             )
 
         # Step 5: Resume LangGraph using reviewer decision
