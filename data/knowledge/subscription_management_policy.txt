@@ -1,0 +1,7 @@
+﻿SupportPilot Sample Subscription Management Policy.
+Customers can view their current subscription plan in account settings.
+Plan upgrade requests should be submitted through subscription management.
+Customers can request cancellation of future automatic renewals.
+Cancellation of renewal does not automatically provide a refund for an existing charge.
+Customers should contact subscription support if plan changes are not reflected in their account.
+Refund eligibility is governed separately by the refund policy.

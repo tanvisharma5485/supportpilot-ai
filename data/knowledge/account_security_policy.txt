@@ -1,0 +1,6 @@
+﻿SupportPilot Sample Account Security Policy.
+Customers who forget their password can request a password reset using their registered email address.
+Multi-factor authentication provides an additional layer of account protection.
+If customers notice suspicious sign-in activity, they should report it to the security team immediately.
+Support agents must never ask customers to reveal passwords or one-time verification codes.
+Compromised accounts require security investigation before normal access is restored.

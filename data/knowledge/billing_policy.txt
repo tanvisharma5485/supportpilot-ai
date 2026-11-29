@@ -1,0 +1,6 @@
+﻿SupportPilot Sample Billing Policy.
+Customers can download invoices from the billing section of their account.
+For an incorrect invoice amount or tax calculation, customers should open a billing support ticket with the invoice number.
+The billing team reviews disputed charges and payment receipts.
+An invoice correction request does not automatically mean a refund is approved.
+Customers should not provide full payment card numbers to support agents.

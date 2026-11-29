@@ -1,0 +1,7 @@
+﻿SupportPilot Sample Ticket Escalation Policy.
+Critical outages affecting all customers must be escalated immediately to the incident response team.
+Security breaches and production-wide failures are high-priority incidents.
+An issue affecting one customer without a widespread outage normally follows the standard support queue.
+Customers can check ticket progress using their ticket reference.
+Refund requests requiring an approval decision must be reviewed by an authorized human reviewer.
+Support agents must not claim a refund was issued before payment processing is confirmed.

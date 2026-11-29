@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "questions": 12,
+    "hit_at_1": 1.0,
+    "hit_at_3": 1.0,
+    "recall_at_3": 1.0,
+    "mrr_at_3": 1.0
+  },
+  "cases": [
+    {
+      "question": "Where can I download my invoices?",
+      "expected_document": "billing_policy.txt",
+      "retrieved_documents": [
+        "billing_policy.txt",
+        "billing_policy.txt",
+        "supportpilot_live_test.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "What should I include when reporting an incorrect invoice tax amount?",
+      "expected_document": "billing_policy.txt",
+      "retrieved_documents": [
+        "billing_policy.txt",
+        "billing_policy.txt",
+        "ticket_escalation_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "Who reviews disputed charges and payment receipts?",
+      "expected_document": "billing_policy.txt",
+      "retrieved_documents": [
+        "billing_policy.txt",
+        "ticket_escalation_policy.txt",
+        "billing_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "How can I recover a forgotten account password?",
+      "expected_document": "account_security_policy.txt",
+      "retrieved_documents": [
+        "account_security_policy.txt",
+        "account_security_policy.txt",
+        "refund_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "What should I do if somebody logs into my account without permission?",
+      "expected_document": "account_security_policy.txt",
+      "retrieved_documents": [
+        "account_security_policy.txt",
+        "account_security_policy.txt",
+        "refund_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "Can support agents ask for my one-time verification code?",
+      "expected_document": "account_security_policy.txt",
+      "retrieved_documents": [
+        "account_security_policy.txt",
+        "ticket_escalation_policy.txt",
+        "account_security_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "Who handles a critical outage affecting all customers?",
+      "expected_document": "ticket_escalation_policy.txt",
+      "retrieved_documents": [
+        "ticket_escalation_policy.txt",
+        "ticket_escalation_policy.txt",
+        "refund_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "How should production-wide failures be prioritized?",
+      "expected_document": "ticket_escalation_policy.txt",
+      "retrieved_documents": [
+        "ticket_escalation_policy.txt",
+        "ticket_escalation_policy.txt",
+        "subscription_management_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "How can I track progress on my support case?",
+      "expected_document": "ticket_escalation_policy.txt",
+      "retrieved_documents": [
+        "ticket_escalation_policy.txt",
+        "supportpilot_live_test.txt",
+        "supportpilot_final_test.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "Where do I find my current subscription plan?",
+      "expected_document": "subscription_management_policy.txt",
+      "retrieved_documents": [
+        "subscription_management_policy.txt",
+        "refund_policy.txt",
+        "refund_policy_test.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "How can I stop my next automatic renewal?",
+      "expected_document": "subscription_management_policy.txt",
+      "retrieved_documents": [
+        "subscription_management_policy.txt",
+        "subscription_management_policy.txt",
+        "refund_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    },
+    {
+      "question": "Who should I contact if my plan change is not reflected?",
+      "expected_document": "subscription_management_policy.txt",
+      "retrieved_documents": [
+        "subscription_management_policy.txt",
+        "refund_policy_test.txt",
+        "ticket_escalation_policy.txt"
+      ],
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_3": 1.0,
+      "reciprocal_rank_at_3": 1.0
+    }
+  ]
+}
